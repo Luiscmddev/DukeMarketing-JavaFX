@@ -5,7 +5,10 @@ import br.dev.luis.dukemarket.javafx.model.Produto;
 import connection.MySQLConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 /**
@@ -28,24 +31,141 @@ public class ClienteDAO {
 
     private static final String SQL_DELETE = "DELETE FROM Produtos WHERE id = ?";
     
-    public void create(Produto p) {
+    public void create(Cliente c) {
 
         Connection conn = MySQLConnection.getConnection();
         PreparedStatement stmt = null;
 
         try {
             stmt = conn.prepareStatement(SQL_INSERT);
-            stmt.setString(1, p.getCodBarras());
-            stmt.setString(2, p.getDescricao());
-            stmt.setDouble(3, p.getQtd());
-            stmt.setDouble(4, p.getValorCompra());
-            stmt.setDouble(5, p.getValorVenda());
+            stmt.setString(1, c.getNome());
+            stmt.setString(2, c.getEndereco());
+            stmt.setString(3, c.getCpf());
+            stmt.setString(4, c.getCidade());
+            stmt.setString(5, c.getUf());
 
             int auxRetorno = stmt.executeUpdate();
 
             Logger.getLogger(ProdutoDAO.class.getName()).log(Level.SEVERE, null,
                     "inclusao: " + auxRetorno);
 
+        } catch (SQLException sQLException) {
+            Logger.getLogger(ProdutoDAO.class.getName()).log(Level.SEVERE, null,
+                    sQLException);
+        } finally {
+            MySQLConnection.closeConnection(conn, stmt);
+        }
+
+    }
+    
+    public List<Cliente> getResults() {
+
+        Connection conn = MySQLConnection.getConnection();
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        Cliente c = null;
+        List<Cliente> listaClientes = null;
+
+        try {
+            stmt = conn.prepareStatement(SQL_SELECT_ALL);
+            rs = stmt.executeQuery();
+
+            listaClientes = new ArrayList<>();
+
+            while (rs.next()) {
+                c = new Cliente();
+                c.setId(rs.getInt("id"));
+                c.setNome(rs.getString("nome"));
+                c.setEndereco(rs.getString("endereco"));
+                
+                
+                c.setCpf(rs.getString("cpf"));
+                c.setCidade(rs.getString("cidade"));
+                c.setUf(rs.getString("uf"));
+                c.setDataCadastro(rs.getString("dataCadastro"));
+                listaClientes.add(c);
+
+            }
+
+        } catch (SQLException ex) {
+            Logger.getLogger(ClienteDAO.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return listaClientes;
+    }
+
+    public Cliente getResultsById(int id) {
+        Connection conn = MySQLConnection.getConnection();
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        Cliente c = null;
+        List<Cliente> listaClientes = null;
+
+        try {
+            stmt = conn.prepareStatement(SQL_SELECT_ID);
+            rs = stmt.executeQuery();
+            stmt.setInt(1, id);
+
+            if (rs.next()) {
+                c = new Cliente();
+                c.setId(rs.getInt("id"));
+                c.setNome(rs.getString("nome"));
+                c.setEndereco(rs.getString("endereco"));
+                
+                
+                c.setCpf(rs.getString("cpf"));
+                c.setCidade(rs.getString("cidade"));
+                c.setUf(rs.getString("uf"));
+                c.setDataCadastro(rs.getString("dataCadastro"));
+                listaClientes.add(c);
+
+            }
+
+        } catch (SQLException sQLException) {
+            Logger.getLogger(ProdutoDAO.class.getName()).log(Level.SEVERE, null,
+                    sQLException);
+        } finally {
+            MySQLConnection.closeConnection(conn, stmt, rs);
+        }
+        return c;
+    }
+
+    public void update(Cliente c) {
+        Connection conn = MySQLConnection.getConnection();
+        PreparedStatement stmt = null;
+
+        try {
+            stmt = conn.prepareStatement(SQL_UPDATE);
+            stmt.setString(1, c.getNome());
+            stmt.setString(2, c.getEndereco());
+            stmt.setString(3, c.getCpf());
+            stmt.setString(4, c.getCidade());
+            stmt.setString(5, c.getUf());
+            stmt.setInt(6, c.getId());
+
+            int auxRetorno = stmt.executeUpdate();
+
+            Logger.getLogger(ClienteDAO.class.getName()).log(Level.INFO, null,
+                    "Update: " + auxRetorno);
+        } catch (SQLException sQLException) {
+            Logger.getLogger(ClienteDAO.class.getName()).log(Level.SEVERE, null,
+                    sQLException);
+        } finally {
+            MySQLConnection.closeConnection(conn, stmt);
+        }
+    }
+
+    public void delete(int id) {
+        Connection conn = MySQLConnection.getConnection();
+        PreparedStatement stmt = null;
+
+        try {
+            stmt = conn.prepareStatement(SQL_DELETE);
+            stmt.setInt(1, id);
+
+            int auxRetorno = stmt.executeUpdate();
+
+            Logger.getLogger(ProdutoDAO.class.getName()).log(Level.INFO, null,
+                    "Delete: " + auxRetorno);
         } catch (SQLException sQLException) {
             Logger.getLogger(ProdutoDAO.class.getName()).log(Level.SEVERE, null,
                     sQLException);

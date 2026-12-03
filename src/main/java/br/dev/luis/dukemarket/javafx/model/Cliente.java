@@ -16,7 +16,7 @@ public class Cliente {
     
     private String nome;
     
-    private String CPF;
+    private String cpf;
     
     private String cidade;
     
@@ -42,12 +42,12 @@ public class Cliente {
         this.nome = nome;
     }
 
-    public String getCPF() {
-        return CPF;
+    public String getCpf() {
+        return cpf;
     }
 
-    public void setCPF(String CPF) {
-        this.CPF = CPF;
+    public void setCpf(String CPF) {
+        this.cpf = CPF;
     }
 
     public String getCidade() {
@@ -96,7 +96,7 @@ public class Cliente {
     @Override
     public String toString() {
         return String.format("%3d | %15s | %-30s | %10.2s | %10.2s | %10.2s | %10s", this.id,
-                this.nome, this.endereco, this.CPF, this.cidade,
+                this.nome, this.endereco, this.cpf, this.cidade,
                 this.uf, this.getDataCadastro());
     }
 }

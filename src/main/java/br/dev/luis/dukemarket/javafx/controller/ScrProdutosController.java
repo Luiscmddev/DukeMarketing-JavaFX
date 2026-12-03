@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package br.dev.luis.dukemarket.javafx.controller;
 
 import br.dev.luis.dukemarket.javafx.DAO.ProdutoDAO;
@@ -189,7 +185,6 @@ public class ScrProdutosController implements Initializable {
         if (this.flagNovo) {
             
             this.pDAO.create(auxProduto);
-            
             
         } else {
             auxProduto.setId(Integer.parseInt(txtId.getText()));
