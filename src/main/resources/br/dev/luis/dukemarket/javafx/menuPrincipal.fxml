@@ -6,6 +6,6 @@
 <AnchorPane id="AnchorPane" onMouseClicked="#btnProdutosClick" prefHeight="273.0" prefWidth="531.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.dev.luis.dukemarket.javafx.controller.MenuPrincipalController">
    <children>
       <Button id="btnProdutos" fx:id="btnProdutos" layoutX="35.0" layoutY="20.0" mnemonicParsing="false" onAction="#btnProdutosClick" onMouseClicked="#btnProdutosClick" prefHeight="100.0" prefWidth="190.0" text="Produtos" />
-      <Button id="btnProdutos" fx:id="btnClientes1" layoutX="266.0" layoutY="20.0" mnemonicParsing="false" onAction="#btnProdutosClick" onMouseClicked="#btnClientesClick" prefHeight="100.0" prefWidth="190.0" text="Clientes" />
+      <Button id="btnProdutos" fx:id="btnClientes1" layoutX="266.0" layoutY="20.0" mnemonicParsing="false" onMouseClicked="#btnClientesClick" prefHeight="100.0" prefWidth="190.0" text="Clientes" />
    </children>
 </AnchorPane>

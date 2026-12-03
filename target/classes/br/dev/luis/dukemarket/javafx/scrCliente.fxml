@@ -28,9 +28,9 @@
       </AnchorPane>
       <AnchorPane layoutX="587.0" layoutY="5.0" prefHeight="441.0" prefWidth="310.0">
          <children>
-            <Button layoutX="85.0" layoutY="51.0" mnemonicParsing="false" prefHeight="90.0" prefWidth="140.0" text="Novo" />
-            <Button layoutX="85.0" layoutY="176.0" mnemonicParsing="false" prefHeight="90.0" prefWidth="140.0" text="Salvar" />
-            <Button layoutX="85.0" layoutY="316.0" mnemonicParsing="false" prefHeight="90.0" prefWidth="140.0" text="Excluir" />
+            <Button fx:id="btnNovo" layoutX="85.0" layoutY="51.0" mnemonicParsing="false" onMouseClicked="#btnNovoClicks" prefHeight="90.0" prefWidth="140.0" text="Novo" />
+            <Button fx:id="btnSalvar" layoutX="85.0" layoutY="176.0" mnemonicParsing="false" onMouseClicked="#btnSalvarClick" prefHeight="90.0" prefWidth="140.0" text="Salvar" />
+            <Button fx:id="btnSair" layoutX="85.0" layoutY="316.0" mnemonicParsing="false" onMouseClicked="#btnSairClick" prefHeight="90.0" prefWidth="140.0" text="Sair" />
          </children>
       </AnchorPane>
       <AnchorPane layoutX="5.0" layoutY="440.0" prefHeight="140.0" prefWidth="888.0">

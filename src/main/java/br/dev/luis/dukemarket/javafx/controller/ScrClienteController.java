@@ -166,7 +166,9 @@ public class ScrClienteController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        bindColumns();
+        
+        carregarDados();
     }    
     
     public void btnSalvarClick(){
